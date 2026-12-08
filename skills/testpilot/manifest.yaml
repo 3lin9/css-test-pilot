@@ -2,7 +2,7 @@
 # `npx csspilot init` 会把整个 skills/testpilot/ 安装到业务项目 .agents/skills/testpilot/
 id: testpilot
 name: csspilot
-version: 0.9.8
+version: 0.9.9
 
 description: >
   AI Native cross-platform testing skill.
@@ -12,8 +12,10 @@ description: >
 capabilities:
   - test-requirements-review
   - create-case
+  - review-fidelity
   - validate
   - run
+  - impact-analysis
   - report
   - sync-metadata
   - doctor
