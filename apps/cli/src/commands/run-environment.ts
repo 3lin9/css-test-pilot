@@ -6,6 +6,12 @@ export interface RunEnvironment {
 }
 
 /**
+ * `csspilot run` 在预检之后写入测试子进程的变量名。
+ * validate 时父进程通常还没有它们,lint 仍须视为已声明。
+ */
+export const CLI_INJECTED_ENV_NAMES = ['TESTPILOT_ENV', 'TESTPILOT_BASE_URL', 'TEST_BASE_URL'] as const
+
+/**
  * Resolve the selected environment from testpilot.yaml for native test processes.
  * TEST_BASE_URL 仍作为别名写入子进程,兼容旧模板和已有脚本。
  */

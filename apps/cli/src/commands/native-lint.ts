@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { collectNativeCases, loadProjectConfig, resolveRoot, type ProjectOptions } from '@testpilot/sdk'
 import { parseNativeCaseHeader } from '@testpilot/reporter'
+import { CLI_INJECTED_ENV_NAMES } from './run-environment'
 
 /** native.md 约定的视角取值(与评审清单一致) */
 export const PERSPECTIVES = [
@@ -96,8 +97,8 @@ async function readReviewTestPointIds(root: string): Promise<Set<string>> {
 }
 
 async function collectKnownEnvNames(root: string): Promise<Set<string>> {
-  const names = new Set<string>(['NODE_ENV', 'CI'])
-  // TESTPILOT_* 运行时注入的变量天然合法
+  const names = new Set<string>(['NODE_ENV', 'CI', ...CLI_INJECTED_ENV_NAMES])
+  // 调用方已经放进父进程的 TESTPILOT_*(账号、Server 等)也算已声明
   for (const key of Object.keys(process.env)) {
     if (key.startsWith('TESTPILOT_')) names.add(key)
   }

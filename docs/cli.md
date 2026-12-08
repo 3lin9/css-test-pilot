@@ -87,7 +87,7 @@ npx csspilot validate tests/e2e/web/order-create.spec.ts  # 指定脚本/目录
 
 1. **头注释 evidence 链**:`// 测试点: <ID>` 必填,`// 视角: charter:*` 取值在 6 个枚举内(persona / edge-input / numbers-copy / state-recovery / error-path / inverse)
 2. **清单出处**:`tests/e2e/reviews/` 必须存在,并从清单中解析出精确的 `TP-<数字>`。测试点 ID 与解析结果全字匹配;目录不存在、清单为空或没有 ID 时直接报错。`TP-001` 不会命中 `TP-0010`
-3. **env 声明**:脚本引用的 `process.env.*` 必须在 `.env.testing`(`KEY=`)、`testpilot.yaml`(`${VAR}`)或白名单(`TESTPILOT_*` / `NODE_ENV` / `CI`)中已声明
+3. **env 声明**:脚本引用的 `process.env.*` 必须在 `.env.testing`(`KEY=`)、`testpilot.yaml`(`${VAR}`)或白名单中已声明。白名单含 `NODE_ENV`、`CI`,以及 `run` 保证注入子进程的 `TESTPILOT_ENV`、`TESTPILOT_BASE_URL`、`TEST_BASE_URL`(父进程里没有也算已声明)。其余 `TESTPILOT_*` 须已在父进程、`.env.testing` 或 yaml 中出现
 
 任何失败以退出码 1 结束。AI 生成脚本后的自查与 CI 卡点跑同一道卡。
 

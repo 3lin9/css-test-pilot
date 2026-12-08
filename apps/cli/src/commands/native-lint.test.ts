@@ -63,6 +63,33 @@ test('lint:TP ID 按完整编号匹配,不把 TP-001 当成 TP-0010', async () =
   expect(byFile.get('tests/e2e/web/long.spec.ts')).toEqual([])
 })
 
+test('lint:父进程未设置 TESTPILOT_BASE_URL 时仍视为 CLI 已声明', async () => {
+  const root = await makeProject({
+    'tests/e2e/reviews/order.md': 'TP-001\nTP-002\n',
+    'tests/e2e/api/health.test.ts':
+      '// 测试点: TP-001\n// 视角: charter:error-path\nconst base = process.env.TESTPILOT_BASE_URL\n',
+    'tests/e2e/api/account.test.ts':
+      '// 测试点: TP-002\n// 视角: charter:error-path\nconst account = process.env.TESTPILOT_ACCOUNT_TEST_USER\n',
+  })
+  const previousBase = process.env.TESTPILOT_BASE_URL
+  const previousAccount = process.env.TESTPILOT_ACCOUNT_TEST_USER
+  delete process.env.TESTPILOT_BASE_URL
+  delete process.env.TESTPILOT_ACCOUNT_TEST_USER
+  try {
+    const report = await lintNativeCases([], { root })
+    const byFile = new Map(report.files.map((item) => [item.file.replace(/\\/g, '/'), item.issues]))
+    expect(byFile.get('tests/e2e/api/health.test.ts')).toEqual([])
+    expect(
+      byFile.get('tests/e2e/api/account.test.ts')?.some((message) => message.includes('TESTPILOT_ACCOUNT_TEST_USER 未在')),
+    ).toBe(true)
+  } finally {
+    if (previousBase === undefined) delete process.env.TESTPILOT_BASE_URL
+    else process.env.TESTPILOT_BASE_URL = previousBase
+    if (previousAccount === undefined) delete process.env.TESTPILOT_ACCOUNT_TEST_USER
+    else process.env.TESTPILOT_ACCOUNT_TEST_USER = previousAccount
+  }
+})
+
 test('lint:缺少头注释整条 evidence 链报错', async () => {
   const root = await makeProject({
     'tests/e2e/api/health.test.ts': 'import { test } from "node:test"\n',

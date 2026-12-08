@@ -25,10 +25,12 @@
 ## AI 不能凭空生成测试
 
 ```text
-用户需求 → 测试点清单 → Playwright MCP / wechatide MCP 观察真实界面 → 该端原生脚本 → csspilot run
+用户需求 → 测试点清单 → Playwright MCP / wechatide MCP 观察真实界面 → 操作路径方案(先方案后转录) → 该端原生脚本 → csspilot run
 ```
 
 csspilot 不设中间格式与翻译层(YAML 链路已退役)。编写时用 MCP 看真实界面,再把确认过的操作写成脚本。回归执行脚本,不重放 MCP 会话。MCP 未接入时,证据改为项目里的页面、组件或接口代码。看到「测试登录」就写一个不存在的按钮定位,仍然是错的。
+
+写脚本分两段:先逐条输出操作路径方案(定位取自 MCP 观察,断言照抄 Then 原文),P0 与含不确定点的方案经确认后再落代码;然后照方案逐条转录,一条走完 validate 与 run 再下一条。方案段吸收理解与路径判断,转录段近乎机械,降低生成漂移。方案是生成步骤,不是用例格式——不落盘、不被 validate/run 消费。
 
 不要调用 `csspilot list`、`--tag`、`discover`、`rehearse`、`ready-certificate`。这些命令已退役。按视角或名称过滤用 `npx csspilot run --grep`。不要写 `action:` 或 `locator:` 字段。
 
