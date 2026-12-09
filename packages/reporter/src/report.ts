@@ -6,6 +6,7 @@ import { categoryLabel, classifyFromCode, classifyFailure, FAILURE_CATEGORIES, t
 import { renderAssertionDiffHtml } from './diff'
 import { collectHistory, type HistoryPoint } from './history'
 import { toSummaryView, type ReportSummaryView } from './summary'
+import { perspectiveLabel } from './perspective'
 import { escapeHtml } from './escape-html'
 
 export interface WrittenReports {
@@ -339,10 +340,14 @@ function groupedCasesHtml(
   }
   return [...groups.entries()]
     .map(
-      ([caseId, rows]) => `<section class="template">
-  <h3>${escapeHtml(caseId)} <span class="muted">· ${rows.length} 个数据行</span></h3>
+      ([caseId, rows]) => {
+        // 视角是文件头元数据,同组(同一脚本)共用一份;展示「中文名(tag)」
+        const perspective = rows.find((item) => item.perspective)?.perspective
+        return `<section class="template">
+  <h3>${escapeHtml(caseId)}${perspective ? ` <span class="muted">· 视角 ${escapeHtml(perspectiveLabel(perspective))}</span>` : ''} <span class="muted">· ${rows.length} 个数据行</span></h3>
   ${rows.map((item) => caseHtml(item, inline, runId)).join('\n')}
-</section>`,
+</section>`
+      },
     )
     .join('\n')
 }
@@ -359,7 +364,10 @@ function caseHtml(item: ReportCase, inline: Record<string, string>, runId: strin
   const warningLine = item.warnings?.length
     ? `<p class="error">⚠ ${item.warnings.map(escapeHtml).join('<br />⚠ ')}</p>`
     : ''
-  const search = escapeHtml(`${item.caseId} ${item.rowId ?? 'default'} ${item.caseName} ${item.file}`).replaceAll('"', '&quot;')
+  // 视角 tag 与中文名都进搜索串,报告内可按视角过滤
+  const search = escapeHtml(
+    `${item.caseId} ${item.rowId ?? 'default'} ${item.caseName} ${item.file}${item.perspective ? ` ${item.perspective} ${perspectiveLabel(item.perspective)}` : ''}`,
+  ).replaceAll('"', '&quot;')
   const cats = escapeHtml(item.categories.join(','))
   const shots = item.steps
     .map((step) => step.screenshot)

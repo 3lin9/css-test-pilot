@@ -212,6 +212,7 @@ async function parsePlaywright(
           startedAt: '',
           finishedAt: '',
           durationMs: result?.duration ?? 0,
+          ...(header.perspective ? { perspective: header.perspective } : {}),
           ...(message && status === 'failed' ? { error: message } : {}),
           ...(errorCode ? { errorCode } : {}),
         }
@@ -305,6 +306,7 @@ export async function parseNodeTestTap(
         startedAt: '',
         finishedAt: '',
         durationMs,
+        ...(header.perspective ? { perspective: header.perspective } : {}),
         ...(message && !entry.ok ? { error: message } : {}),
         ...(errorCode ? { errorCode } : {}),
       } satisfies CaseResult

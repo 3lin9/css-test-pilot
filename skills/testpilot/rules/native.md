@@ -29,7 +29,7 @@
 // 视角: charter:error-path
 ```
 
-视角取值与评审清单一致:`charter:persona`、`charter:edge-input`、`charter:numbers-copy`、`charter:state-recovery`、`charter:error-path`、`charter:inverse`。
+视角取值与评审清单一致:`charter:persona`(角色代入)、`charter:edge-input`(边界输入)、`charter:numbers-copy`(数字与文案)、`charter:state-recovery`(状态恢复)、`charter:error-path`(错误路径)、`charter:inverse`(反向结果)。评审清单的索引表与覆盖表写「中文名(tag)」,脚本文件头只写 tag。
 
 ## Web
 

@@ -73,6 +73,8 @@ export interface CaseResult {
   file: string
   rowId?: string
   rowIndex?: number
+  /** evidence 链视角 tag(文件头 `// 视角: charter:*`,ingest 归一时从头注释带上) */
+  perspective?: string
   status: CaseStatus
   steps: StepResult[]
   startedAt: string

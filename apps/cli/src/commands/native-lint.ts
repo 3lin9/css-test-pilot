@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { collectNativeCases, loadProjectConfig, resolveRoot, type ProjectOptions } from '@testpilot/sdk'
-import { parseNativeCaseHeader } from '@testpilot/reporter'
+import { parseNativeCaseHeader, PERSPECTIVE_LABELS } from '@testpilot/reporter'
 import { CLI_INJECTED_ENV_NAMES } from './run-environment'
 
 /** native.md 约定的视角取值(与评审清单一致) */
@@ -60,7 +60,9 @@ export async function lintNativeCases(paths: readonly string[], options: Project
     if (!perspective) {
       issues.push('缺少文件头 `// 视角: charter:*`')
     } else if (!(PERSPECTIVES as readonly string[]).includes(perspective)) {
-      issues.push(`视角 ${perspective} 不在枚举内(${PERSPECTIVES.join(' / ')})`)
+      issues.push(
+        `视角 ${perspective} 不在枚举内(${PERSPECTIVES.map((tag) => `${tag}(${PERSPECTIVE_LABELS[tag] ?? tag})`).join(' / ')})`,
+      )
     }
 
     for (const match of source.matchAll(/process\.env\.([A-Z0-9_]+)/g)) {

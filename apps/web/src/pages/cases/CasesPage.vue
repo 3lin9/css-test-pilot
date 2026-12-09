@@ -86,6 +86,20 @@ function envLabel(branch: string): string {
   return envByBranch.value.get(branch) ?? branch
 }
 
+/** charter 视角 tag -> 中文名(与评审清单对照;title 属性保留原始 tag) */
+const PERSPECTIVE_LABELS: Record<string, string> = {
+  'charter:persona': '角色代入',
+  'charter:edge-input': '边界输入',
+  'charter:numbers-copy': '数字与文案',
+  'charter:state-recovery': '状态恢复',
+  'charter:error-path': '错误路径',
+  'charter:inverse': '反向结果',
+}
+
+function tagLabel(tag: string): string {
+  return PERSPECTIVE_LABELS[tag] ?? tag
+}
+
 onMounted(load)
 watch([projectId, filter], load)
 </script>
@@ -143,7 +157,15 @@ watch([projectId, filter], load)
             />
             <span v-else class="muted" title="最近 20 次 run 中未出现">未跑</span>
           </td>
-          <td><span v-for="tag in item.tags" :key="tag" class="badge active" style="margin-right: 4px">{{ tag }}</span></td>
+          <td>
+            <span
+              v-for="tag in item.tags"
+              :key="tag"
+              class="badge active"
+              style="margin-right: 4px"
+              :title="tag"
+            >{{ tagLabel(tag) }}</span>
+          </td>
           <td>
             <span
               v-for="branch in item.branches"

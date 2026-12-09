@@ -44,4 +44,4 @@ csspilot 不设中间格式与翻译层(YAML 链路已退役)。编写时用 MCP
 
 ## charter 视角
 
-文件头注释写明视角。取值固定为 `charter:persona`、`charter:edge-input`、`charter:numbers-copy`、`charter:state-recovery`、`charter:error-path`、`charter:inverse`。某视角在本需求不适用时不写。反向测试点的类型写「反向」,断言成功结果没有发生。
+文件头注释写明视角。取值固定为 `charter:persona`(角色代入)、`charter:edge-input`(边界输入)、`charter:numbers-copy`(数字与文案)、`charter:state-recovery`(状态恢复)、`charter:error-path`(错误路径)、`charter:inverse`(反向结果)。某视角在本需求不适用时不写。评审清单与报告的展示用「中文名(tag)」,脚本文件头只写 tag(lint 只认 tag)。反向测试点的类型写「反向」,断言成功结果没有发生。
