@@ -1,6 +1,6 @@
 {
   "name": "csspilot",
-  "version": "0.9.9",
+  "version": "1.0.0",
   "description": "csspilot — AI-native cross-platform E2E testing CLI (Web / WeChat Mini Program / API)",
   "keywords": [
     "testing",
